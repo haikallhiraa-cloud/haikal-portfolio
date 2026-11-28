@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haikal Hira — Portfolio</title>
 <meta name="description" content="Portfolio of Haikal Hira Habibillah, Digital Business student at Universitas Binawan.">
+<script>try{if(sessionStorage.getItem("introSeen"))document.documentElement.classList.add("nointro")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -225,6 +226,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--mute)}
 }
 /* intro splash */
 html.lock,html.lock body{overflow:hidden}
+html.nointro .intro{display:none}
 .intro{position:fixed;inset:0;z-index:100;animation:introFail .4s 4.5s forwards}
 .intro .l1,.intro .l2{position:absolute;inset:0;will-change:transform;transform:translate3d(0,0,0);transition:transform .85s cubic-bezier(.76,0,.24,1)}
 .intro .l1{background:var(--grad);transition-delay:.12s}
@@ -271,7 +273,7 @@ html.lock,html.lock body{overflow:hidden}
  <div class="intro-sub">Portfolio · Digital Business</div>
  <div class="intro-bar"><i></i></div>
 </div></div></div>
-<script>document.documentElement.classList.add('lock')</script>
+<script>if(!document.documentElement.classList.contains('nointro'))document.documentElement.classList.add('lock')</script>
 <nav><div class="wrap">
  <a class="logo" href="#top">HaikalHira<span>.</span></a>
  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certificates">Certificates</a></div>
@@ -494,14 +496,16 @@ html.lock,html.lock body{overflow:hidden}
   els.forEach(el=>io.observe(el));
  } else els.forEach(show)};
  const intro=document.getElementById('intro'),t0=performance.now();
+ if(document.documentElement.classList.contains('nointro')){intro.remove();reveal()}else{
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let gone=false;
- const leave=()=>{if(gone)return;gone=true;intro.classList.add('out');
+ const leave=()=>{if(gone)return;gone=true;intro.classList.add('out');try{sessionStorage.setItem('introSeen','1')}catch(e){}
   setTimeout(()=>{document.documentElement.classList.remove('lock');reveal()},rm?0:420);
   setTimeout(()=>intro.remove(),rm?350:1100)};
  const ready=()=>setTimeout(leave,Math.max(0,(rm?300:1750)-(performance.now()-t0)));
  const hi=document.querySelector('.pframe img');Promise.all([hi&&!hi.complete?new Promise(r=>{hi.onload=hi.onerror=r}):0,document.fonts?document.fonts.ready:0]).then(ready);
  setTimeout(leave,3000);
+ }
 }
 </script>
 </body>
