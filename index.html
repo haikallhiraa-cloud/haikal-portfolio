@@ -104,6 +104,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding-bottom:10px;scrollbar-width:thin}
 .shots figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
 .shots figcaption{font-size:12px;font-weight:600;color:var(--mute);margin-top:8px;text-align:center}
+.proj .mlabel{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.proj .phones+.mlabel{margin-top:18px}
 .proj .blurnote{margin:8px 0 0;font-size:12px;color:var(--mute);margin-top:6px}
 @media(max-width:860px){.proj{grid-template-columns:1fr}}
 /* experience */
@@ -334,19 +336,24 @@ html.lock,html.lock body{overflow:hidden}
   </article>
 
   <article class="proj rv">
-   <div class="media"><div class="phones">
+   <div class="media"><div style="width:100%;min-width:0"><p class="mlabel">Employee app</p><div class="phones">
     <img src="img/jr1.jpg" alt="J-Reserve: home" loading="lazy" decoding="async">
     <img src="img/jr2.jpg" alt="J-Reserve: facility availability" loading="lazy" decoding="async">
     <img src="img/jr3.jpg" alt="J-Reserve: booking" loading="lazy" decoding="async">
     <img src="img/jr4.jpg" alt="J-Reserve: booking history" loading="lazy" decoding="async">
     <img src="img/jr5.jpg" alt="J-Reserve: profile and activity" loading="lazy" decoding="async">
     <img src="img/jr6.jpg" alt="J-Reserve: profile menu" loading="lazy" decoding="async">
-   </div></div>
+   </div>
+   <p class="mlabel">Admin panel</p>
+   <div class="shots">
+    <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Admin dashboard</span></div><img src="img/jra1.jpg" alt="J-Reserve admin: dashboard summary" loading="lazy" decoding="async"></div><figcaption>Dashboard · pending, today's bookings, in use, overdue</figcaption></figure>
+    <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Admin dashboard</span></div><img src="img/jra2.jpg" alt="J-Reserve admin: booking trends and usage" loading="lazy" decoding="async"></div><figcaption>6-month booking trends and usage per department</figcaption></figure>
+   </div><p class="blurnote">Swipe to see the admin views.</p></div></div>
    <div class="body">
     <span class="pill">Web App · Reservations</span>
     <h3>J-Reserve</h3>
     <p>An office facility reservation app for employees: book meeting rooms, vehicles, and equipment right from their phone.</p>
-    <ul class="feat"><li>Availability by day, week, or month</li><li>Bookings with admin approval</li><li>Admin chat and mobile notifications</li><li>Booking history and barcode access</li></ul>
+    <ul class="feat"><li>Availability by day, week, or month</li><li>Bookings with admin approval</li><li>Admin chat and mobile notifications</li><li>Booking history and barcode access</li><li>Admin panel: approvals, facilities, users, reports</li></ul>
     <div class="tech"><span>React.js</span><span>Supabase</span><span>PostgreSQL</span></div>
    </div>
   </article>
